@@ -7,6 +7,10 @@ const skillObserver = new IntersectionObserver((entries) => {
             bars.forEach(bar => {
                 bar.style.width = bar.dataset.width + "%"
             })
+        } else {
+            bars.forEach((bar) => {
+                bar.style.width = "0%"
+            })
         }
     })
 }, {
@@ -40,7 +44,7 @@ function animateTimeline(){
     const interval = setInterval(() => {
         progress += 5
 
-        if(progress <= 70) line.style.height = progress + "%"
+        if(progress <= 80) line.style.height = progress + "%"
 
         if(progress >= 100){
             clearInterval(interval)
@@ -94,9 +98,18 @@ form.addEventListener("submit", (e) => {
     const email = document.getElementById("email").value
     const message = document.getElementById("message").value
 
+    const subject = `Contacto de ${name}`
+    const body = `
+Nome: ${name}
+Email: ${email}
+
+Mensagem:
+${message}
+    `
     if(name && email && message){
-        alert("Mensagem enviada com sucesso!")
-        form.reset()
+        const mailtoLink = `mailto:carloschagac555@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
+        window.location.href = mailtoLink
     }
 })
 

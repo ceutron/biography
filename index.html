@@ -15,7 +15,7 @@
     <link rel='stylesheet' type='text/css' media='screen' href='assets/css/style.css' />
 </head>
 
-<body>
+<body onload="loadMode()">
 
     <div class="progress-bar"></div>
 
@@ -23,9 +23,17 @@
 
     <header>
         <nav class="nav">
-            <div class="logo">
-                Carlos Chagas
-            </div>
+            <a href="#home" class="logo" aria-label="Ir para o início">
+                <span class="logo-mark">
+                    <span class="logo-letter">C</span>
+                    <span class="logo-letter logo-letter-alt">C</span>
+                </span>
+
+                <span class="logo-text">
+                    <strong>Carlos</strong>
+                    <small>Chagas</small>
+                </span>
+            </a>
 
             <ul>
                 <li><a href="#home">Início</a></li>
@@ -37,7 +45,7 @@
             </ul>
 
             <button id="theme-toggle" class="theme-btn">
-                
+
             </button>
         </nav>
     </header>
@@ -124,11 +132,21 @@
 
                 <div class="skill">
                     <div class="skill-info">
-                        <span>Node.js</span>
+                        <span>Java</span>
                         <span class="percent">70%</span>
                     </div>
                     <div class="bar">
                         <div class="progress" data-width="70"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>Node.js</span>
+                        <span class="percent">50%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="progress" data-width="50"></div>
                     </div>
                 </div>
 
@@ -139,17 +157,22 @@
             <h2 class="reveal">Trajetória</h2>
 
             <div class="timeline">
-
                 <div class="item reveal">
                     <div class="dot"></div>
-                    <span class="year">2022</span>
-                    <p>Entrada na universidade</p>
+                    <span class="year">2021</span>
+                    <p>Entrada no Instituto Politécnico Dom Damião Franklin</p>
                 </div>
 
                 <div class="item reveal">
                     <div class="dot"></div>
-                    <span class="year">2023</span>
+                    <span class="year">2022</span>
                     <p>Primeiros projetos em Web Development</p>
+                </div>
+
+                <div class="item reveal">
+                    <div class="dot"></div>
+                    <span class="year">2024</span>
+                    <p>Participação e vitória da maratona de Programação do ITEL</p>
                 </div>
 
                 <div class="item reveal">
@@ -161,7 +184,13 @@
                 <div class="item reveal">
                     <div class="dot"></div>
                     <span class="year">2025</span>
-                    <p>Aplicações completas e mobile</p>
+                    <p>Entrada na Universidade Privada de Angola</p>
+                </div>
+
+                <div class="item reveal">
+                    <div class="dot"></div>
+                    <span class="year">2026</span>
+                    <p>Aplicações web e mobile completas</p>
                 </div>
 
             </div>
@@ -315,9 +344,8 @@
             </div>
 
             <div class="footer-social">
-                <a href="#"><i class="fa-brands fa-github"></i></a>
-                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://github.com/ceutron"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:carloschagac555@gmail.com"><i class="fa-solid fa-envelope"></i></a>
             </div>
 
         </div>
