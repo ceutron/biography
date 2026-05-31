@@ -31,46 +31,311 @@
                 <li><a href="#home">Início</a></li>
                 <li><a href="#about">Sobre</a></li>
                 <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#timeline">Trajetória</a></li>
                 <li><a href="#projects">Projetos</a></li>
                 <li><a href="#contact">Contacto</a></li>
             </ul>
 
-            <button id="theme-toggle">
-                <i class="fa-solid fa-moon"></i>
+            <button id="theme-toggle" class="theme-btn">
+                
             </button>
         </nav>
     </header>
 
     <main>
-
         <section id="home" class="hero">
-            <h1 id="title"></h1>
+            <h1 id="title" class="reveal"></h1>
 
-            <p class="subtitle">
+            <p class="subtitle reveal">
                 Estudante de Engenharia Informática
             </p>
 
-            <div class="hero-actions">
-                <a href="#about" class="btn">Explorar</a>
+            <div class="hero-actions reveal">
+                <a href="#about" class="btn reveal">Explorar</a>
             </div>
         </section>
 
         <section id="about">
+            <h2 class="reveal">Sobre mim</h2>
+
+            <div class="about-grid">
+
+                <div class="about-card reveal">
+                    <i class="fa-solid fa-user"></i>
+                    <h3>Nome</h3>
+                    <p>Carlos Chagas</p>
+                </div>
+
+                <div class="about-card reveal">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Curso</h3>
+                    <p>Engenharia Informática</p>
+                </div>
+
+                <div class="about-card reveal">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Foco</h3>
+                    <p>Web & Mobile Development</p>
+                </div>
+
+                <div class="about-card reveal">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Objetivo</h3>
+                    <p>Construir sistemas escaláveis</p>
+                </div>
+
+            </div>
         </section>
 
         <section id="skills">
+            <h2>Habilidades</h2>
+
+            <div class="skills-container">
+
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>HTML</span>
+                        <span class="percent">95%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="progress" data-width="95"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>CSS</span>
+                        <span class="percent">90%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="progress" data-width="90"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>JavaScript</span>
+                        <span class="percent">80%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="progress" data-width="80"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>Node.js</span>
+                        <span class="percent">70%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="progress" data-width="70"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2 class="reveal">Trajetória</h2>
+
+            <div class="timeline">
+
+                <div class="item reveal">
+                    <div class="dot"></div>
+                    <span class="year">2022</span>
+                    <p>Entrada na universidade</p>
+                </div>
+
+                <div class="item reveal">
+                    <div class="dot"></div>
+                    <span class="year">2023</span>
+                    <p>Primeiros projetos em Web Development</p>
+                </div>
+
+                <div class="item reveal">
+                    <div class="dot"></div>
+                    <span class="year">2024</span>
+                    <p>JavaScript + APIs + projetos reais</p>
+                </div>
+
+                <div class="item reveal">
+                    <div class="dot"></div>
+                    <span class="year">2025</span>
+                    <p>Aplicações completas e mobile</p>
+                </div>
+
+            </div>
+
+            <div class="line"></div>
         </section>
 
         <section id="stats">
         </section>
 
         <section id="projects">
+            <h2 class="reveal">Projetos</h2>
+
+            <div class="projects-grid">
+
+                <div class="project-card reveal" data-title="BlockED"
+                    data-desc="Sistema de controlo de acesso a recursos móveis em instituições educacionais, baseado em regras locais e geolocalização do utilizador."
+                    data-tech="Node.js, Mobile, APIs, Geolocalização">
+
+                    <div class="project-top">
+                        <h3>BlockED</h3>
+                        <span class="tag">Sistema Educacional</span>
+                    </div>
+
+                    <p class="project-desc">
+                        Plataforma de gestão de restrições digitais em ambiente académico.
+                    </p>
+
+                    <div class="project-footer">
+                        <span>Node.js</span>
+                        <span>Mobile</span>
+                    </div>
+
+                </div>
+
+                <div class="project-card reveal" data-title="Pvote"
+                    data-desc="Plataforma digital de votação para associações estudantis com foco em simplicidade e integridade do processo eleitoral."
+                    data-tech="JS, API, Backend">
+
+                    <div class="project-top">
+                        <h3>Pvote</h3>
+                        <span class="tag">Votação Digital</span>
+                    </div>
+
+                    <p class="project-desc">
+                        Sistema de votação online para eleições estudantis.
+                    </p>
+
+                    <div class="project-footer">
+                        <span>Frontend</span>
+                        <span>API</span>
+                    </div>
+
+                </div>
+
+                <div class="project-card reveal" data-title="Trading Bot"
+                    data-desc="Bot de automação para execução de entradas em plataformas de trading baseado em regras e padrões de mercado."
+                    data-tech="JavaScript, APIs, Automação">
+
+                    <div class="project-top">
+                        <h3>Trading Bot</h3>
+                        <span class="tag">Automação</span>
+                    </div>
+
+                    <p class="project-desc">
+                        Sistema automatizado de análise e execução de operações.
+                    </p>
+
+                    <div class="project-footer">
+                        <span>JS</span>
+                        <span>APIs</span>
+                    </div>
+
+                </div>
+
+                <div class="project-card reveal" data-title="USSD Security Analyzer"
+                    data-desc="Ferramenta de análise de robustez de fluxos USSD, focada em avaliar comportamento, consistência de respostas e possíveis falhas em canais de comunicação de operadoras móveis."
+                    data-tech="JavaScript, Networking, Telecom, Segurança">
+
+                    <div class="project-top">
+                        <h3>USSD Analyzer</h3>
+                        <span class="tag">Segurança</span>
+                    </div>
+
+                    <p class="project-desc">
+                        App de análise de estabilidade e comportamento de serviços USSD.
+                    </p>
+
+                    <div class="project-footer">
+                        <span>Mobile</span>
+                        <span>Java</span>
+                    </div>
+
+                </div>
+
+            </div>
         </section>
 
         <section id="contact">
+            <h2 class="reveal">Contacto</h2>
+
+            <div class="contact-container">
+
+                <form id="contact-form" class="reveal">
+
+                    <div class="input-group">
+                        <input type="text" id="name" required>
+                        <label>Nome</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" id="email" required>
+                        <label>Email</label>
+                    </div>
+
+                    <div class="input-group">
+                        <textarea id="message" required></textarea>
+                        <label>Mensagem</label>
+                    </div>
+
+                    <button type="submit">Enviar</button>
+
+                </form>
+
+                <div class="contact-info reveal">
+                    <p><i class="fa-solid fa-envelope"></i> carloschagac555@email.com</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Luanda, Angola</p>
+                    <p><i class="fa-solid fa-code"></i> Disponível para projetos</p>
+                </div>
+
+            </div>
         </section>
 
     </main>
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-left">
+                <h3>Carlos Chagas</h3>
+                <p>Portfólio académico • Engenharia Informática</p>
+            </div>
+
+            <!-- <div class="footer-links">
+                <a href="#about">Sobre</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projetos</a>
+                <a href="#timeline">Trajetória</a>
+            </div> -->
+            <div class="footer-bottom">
+                <p>© 2026 Carlos Chagas. Todos os direitos reservados.</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+
+        </div>
+    </footer>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+
+            <span class="close" id="close"></span>
+
+            <h2 id="modal-title"></h2>
+
+            <p id="modal-desc"></p>
+
+            <p id="modal-tech"></p>
+
+        </div>
+    </div>
+    <script src="js/observer.js"></script>
     <script src="js/particles.js"></script>
     <script src="js/typewriter.js"></script>
     <script src="js/darkmode.js"></script>

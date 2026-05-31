@@ -6,6 +6,14 @@
     --card: #1e293b;
 }
 
+body.light {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --primary: #0284c7;
+    --card: #ffffff;
+    --border: rgba(0, 0, 0, 0.08);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -28,21 +36,60 @@ ul {
     list-style: none;
 }
 
-.nav {
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 60px;
-    position: fixed;
     width: 100%;
-    top: 0;
     background: rgba(15, 23, 42, 0.8);
-    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1001;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    /* backdrop-filter: blur(12px); */
+    z-index: -1;
 }
 
 .nav ul {
     display: flex;
     gap: 20px;
+}
+
+.theme-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    height: 30px;
+    width: 30px;
+
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
 }
 
 .hero {
@@ -70,6 +117,407 @@ ul {
     margin-top: 30px;
 }
 
+#about {
+    padding: 120px 60px;
+}
+
+#about h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.about-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 16px;
+    /* backdrop-filter: blur(10px); */
+    transition: 0.3s;
+    text-align: center;
+}
+
+.about-card i {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+#skills {
+    padding: 120px 60px;
+}
+
+#skills h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.skills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 700px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+#timeline {
+    padding: 120px 60px;
+    position: relative;
+    /* background: blue; */
+    overflow-y: hidden;
+}
+
+#timeline h2 {
+    font-size: 2rem;
+    margin-bottom: 50px;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    /* background-color: red; */
+}
+
+.item {
+    position: relative;
+    padding-left: 40px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    position: absolute;
+    left: 0;
+    top: 5px;
+    transform: scale(0);
+    transition: 0.4s ease;
+}
+
+.item.active .dot {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.year {
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.line {
+    position: absolute;
+    left: 65px;
+    top: 180px;
+    width: 2px;
+    height: 0%;
+    background: linear-gradient(var(--primary), transparent);
+    transition: height 0.4s ease;
+}
+
+
+#projects {
+    padding: 120px 60px;
+}
+
+#projects h2 {
+    font-size: 2rem;
+    margin-bottom: 50px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-top h3 {
+    font-size: 1.1rem;
+    /* color: var(--primary); */
+}
+
+.tag {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    /* color: var(--primary); */
+}
+
+.project-desc {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    line-height: 1.4;
+}
+
+.project-footer {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.project-footer span {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 18px;
+    width: 420px;
+    animation: pop 0.3s ease;
+}
+
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+#contact {
+    padding: 120px 60px;
+}
+
+#contact h2 {
+    font-size: 2rem;
+    margin-bottom: 50px;
+}
+
+.contact-container {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+#contact form {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+}
+
+#contact textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+#contact label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+#contact input:focus+label,
+#contact input:valid+label,
+#contact textarea:focus+label,
+#contact textarea:valid+label {
+    top: -10px;
+    left: 8px;
+    font-size: 0.75rem;
+    /* color: var(--primary); */
+    opacity: 1;
+    /* background-color: rgba(255, 255, 255, 1); */
+}
+
+#contact button {
+    padding: 12px;
+    border: none;
+    background: var(--primary);
+    color: #000;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contact button:hover {
+    transform: scale(1.03);
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0.8;
+}
+
+.contact-info i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.footer {
+    margin-top: 100px;
+    background: rgba(15, 23, 42, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-left h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.footer-left p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+    font-size: 1.2rem;
+}
+
+.footer-social a {
+    transition: 0.3s;
+    opacity: 0.7;
+}
+
+.footer-social a:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #38bdf8, #22c55e);
+    border-radius: 10px;
+    transition: width 1.5s ease;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
 .btn {
     padding: 12px 25px;
     background: var(--primary);
@@ -91,4 +539,27 @@ ul {
     width: 100%;
     height: 100%;
     z-index: -1;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
